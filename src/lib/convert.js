@@ -8,21 +8,6 @@ export const MAX_SOURCE_PIXELS = 200_000_000;
 
 export class ConversionError extends Error {}
 
-/** 出力サイズを完全に覆うように、元画像の中央から切り出す範囲を求める */
-export const computeCoverCrop = (srcWidth, srcHeight, dstWidth, dstHeight) => {
-  const srcRatio = srcWidth / srcHeight;
-  const dstRatio = dstWidth / dstHeight;
-  if (Math.abs(srcRatio - dstRatio) < 1e-6) {
-    return { sx: 0, sy: 0, sw: srcWidth, sh: srcHeight };
-  }
-  if (srcRatio > dstRatio) {
-    const sw = srcHeight * dstRatio;
-    return { sx: (srcWidth - sw) / 2, sy: 0, sw, sh: srcHeight };
-  }
-  const sh = srcWidth / dstRatio;
-  return { sx: 0, sy: (srcHeight - sh) / 2, sw: srcWidth, sh };
-};
-
 export const fitWithinPixelLimit = (width, height, limit) => {
   if (width * height <= limit) return { width, height };
   const scale = Math.sqrt(limit / (width * height));
@@ -119,9 +104,8 @@ export const convertImage = async (file, { format, size }) => {
     }
 
     const target = size ? { width: size.width, height: size.height } : { width: srcWidth, height: srcHeight };
-    const crop = size
-      ? computeCoverCrop(srcWidth, srcHeight, size.width, size.height)
-      : { sx: 0, sy: 0, sw: srcWidth, sh: srcHeight };
+    // 切り取りはせず、元画像の全体を出力サイズに合わせて描く（縦横比が違う場合は伸縮する）
+    const crop = { sx: 0, sy: 0, sw: srcWidth, sh: srcHeight };
 
     let blob = await render(source, crop, target.width, target.height, format);
     if (!blob) {

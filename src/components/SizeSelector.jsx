@@ -27,7 +27,7 @@ const SizeSelector = ({ value, onChange, defaultValue, onSetDefault, disabled })
       <div className="field-row">
         <p id="output-size-hint" className="field-hint">
           {selected?.width
-            ? '縦横比が違う画像は、中央を基準にはみ出した部分を切り取ります。'
+            ? '切り取りはせず、画像全体をこのサイズに合わせます（縦横比が違う画像は伸縮します）。'
             : '画像の大きさは変えず、形式だけを変換します。'}
         </p>
         {isDefault ? (

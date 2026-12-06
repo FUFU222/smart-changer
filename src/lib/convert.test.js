@@ -1,22 +1,8 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { computeCoverCrop, decodeImage, fitWithinPixelLimit } from './convert';
+import { decodeImage, fitWithinPixelLimit } from './convert';
 
 const heicTo = vi.fn();
 vi.mock('heic-to/csp', () => ({ heicTo: (...args) => heicTo(...args) }));
-
-describe('computeCoverCrop', () => {
-  test('横長の元画像は左右を均等に切り落とす', () => {
-    expect(computeCoverCrop(4000, 2000, 1000, 1000)).toEqual({ sx: 1000, sy: 0, sw: 2000, sh: 2000 });
-  });
-
-  test('縦長の元画像は上下を均等に切り落とす', () => {
-    expect(computeCoverCrop(1000, 3000, 1000, 1000)).toEqual({ sx: 0, sy: 1000, sw: 1000, sh: 1000 });
-  });
-
-  test('比率が同じなら切り落とさない', () => {
-    expect(computeCoverCrop(1920, 1080, 1280, 720)).toEqual({ sx: 0, sy: 0, sw: 1920, sh: 1080 });
-  });
-});
 
 describe('fitWithinPixelLimit', () => {
   test('上限以下ならそのまま', () => {

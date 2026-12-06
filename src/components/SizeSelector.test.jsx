@@ -11,8 +11,8 @@ describe('SizeSelector', () => {
     expect(screen.getByRole('option', { name: '元のサイズのまま（形式だけ変換）' })).toBeInTheDocument();
   });
 
-  test('切り取りの説明を表示する', () => {
+  test('切り取らずに全体を合わせる説明を表示する', () => {
     render(<SizeSelector value="blog" onChange={() => {}} />);
-    expect(screen.getByText(/はみ出した部分を切り取ります/)).toBeInTheDocument();
+    expect(screen.getByText(/画像全体をこのサイズに合わせます/)).toBeInTheDocument();
   });
 });
